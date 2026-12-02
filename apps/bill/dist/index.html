@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf0e8">
+  <meta name="description" content="Разделите счёт между друзьями: поровну или по долям, с чаевыми и точным расчётом до копейки.">
+  <title>Поровну — разделить счёт</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header page-width">
+    <a href="./" class="brand" aria-label="Поровну, главная">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 16h14"/><circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/></svg></span>
+      поровну<span class="brand-period">.</span>
+    </a>
+    <span class="header-note"><span class="status-dot"></span> Для хорошей компании</span>
+  </header>
+
+  <main class="page-width">
+    <nav class="calculator-navigation" aria-label="Переход между калькуляторами">
+      <a class="trip-return" href="https://porovnu-trips.konica.chatgpt.site"><span aria-hidden="true">←</span> К общему счёту поездки</a>
+    </nav>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">МАЛЕНЬКИЙ КАЛЬКУЛЯТОР ДЛЯ БОЛЬШИХ ВСТРЕЧ</p>
+        <h1 id="page-title">Хорошая компания.<br><span>Честный счёт.</span></h1>
+        <p class="intro-description">Ужин, поездка или общий подарок —<br class="desktop-break"> разделите расходы за пару секунд.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="art-orbit"></div>
+        <svg class="receipt-art" viewBox="0 0 200 180" fill="none">
+          <path d="M44 20h105v139l-10-6-10 6-10-6-11 6-10-6-11 6-10-6-11 6-11-6-11 6V20Z" fill="#fffdf7" stroke="#285846" stroke-width="2"/>
+          <path d="M63 46h66M63 70h37M117 70h12M63 87h31M117 87h12M63 107h66" stroke="#c3cec0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M91 123h38" stroke="#285846" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="153" cy="128" r="29" fill="#cee78e" stroke="#285846" stroke-width="2"/>
+          <path d="m141 128 8 8 15-17" stroke="#285846" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 65v17M13 73.5h16M171 37v13M165 43.5h12" stroke="#6d8a68" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="art-caption">Всё сходится ♡</span>
+      </div>
+    </section>
+
+    <div class="calculator-grid">
+      <section class="input-card" aria-label="Параметры счёта">
+        <div class="card-topline"><h2>Разделим счёт?</h2><button id="reset" class="text-button" type="button"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 7a6 6 0 1 1-.4 5M4 3v4h4"/></svg>Сбросить</button></div>
+
+        <div class="form-section">
+          <div class="field-topline"><label for="bill"><span class="step-number">01</span> Сумма счёта</label><div class="currency-wrap"><label class="sr-only" for="currency">Валюта</label><select id="currency"><option value="RUB">₽ RUB</option><option value="EUR">€ EUR</option><option value="USD">$ USD</option></select></div></div>
+          <div class="bill-field"><input id="bill" type="text" inputmode="decimal" value="4800" maxlength="16" autocomplete="off" aria-describedby="bill-error" spellcheck="false"><span id="bill-symbol" aria-hidden="true">₽</span></div>
+          <p class="field-error" id="bill-error" hidden></p>
+        </div>
+
+        <div class="form-section">
+          <div class="field-topline"><label for="tip"><span class="step-number">02</span> Чаевые</label><span id="tip-money" class="field-hint">480 ₽</span></div>
+          <div class="tip-options" aria-label="Процент чаевых">
+            <button type="button" class="tip-preset" data-tip="0" aria-pressed="false">Без чаевых</button>
+            <button type="button" class="tip-preset" data-tip="5" aria-pressed="false">5%</button>
+            <button type="button" class="tip-preset selected" data-tip="10" aria-pressed="true">10%</button>
+            <button type="button" class="tip-preset" data-tip="15" aria-pressed="false">15%</button>
+            <div class="custom-tip"><input id="tip" type="text" inputmode="decimal" value="10" maxlength="6" autocomplete="off" aria-label="Свой процент чаевых" aria-describedby="tip-error"><span>%</span></div>
+          </div>
+          <p class="field-error" id="tip-error" hidden></p>
+        </div>
+
+        <div class="form-section people-section">
+          <div><label for="people"><span class="step-number">03</span> Сколько нас?</label><p class="sub-label">Включая вас</p></div>
+          <div class="people-stepper"><button type="button" id="minus" aria-label="Убрать участника">−</button><input id="people" type="text" inputmode="numeric" value="4" maxlength="2" autocomplete="off" aria-describedby="people-error"><button type="button" id="plus" aria-label="Добавить участника">+</button></div>
+        </div>
+        <p class="field-error" id="people-error" hidden></p>
+
+        <div class="split-section">
+          <div class="field-topline"><span class="field-label">Как делим?</span></div>
+          <div class="mode-switch" role="group" aria-label="Способ разделения">
+            <button type="button" id="mode-equal" class="active" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h12M4 13h12"/></svg>Поровну</button>
+            <button type="button" id="mode-shares" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h5"/></svg>По долям</button>
+          </div>
+          <div id="shares-editor" hidden><p class="shares-help">Доля 2 — вдвое больше, чем доля 1.<br>Можно изменить имена и доли участников.</p><div class="shares-heading"><span>Участник</span><span>Доля</span></div><div id="shares-fields"></div><p class="field-error" id="shares-error" hidden></p></div>
+        </div>
+        <p class="live-note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m9 1-6 8h4l-1 6 7-9H9l1-5Z"/></svg> Считаем сразу, пока вы вводите</p>
+      </section>
+
+      <section class="result-column" aria-label="Результат расчёта">
+        <div class="receipt">
+          <div class="result-hero" aria-live="polite" aria-atomic="true">
+            <div class="result-eyebrow"><span id="result-label">С КАЖДОГО</span><span class="result-icon" aria-hidden="true">↗</span></div>
+            <div class="result-value"><span id="per-person">1 320</span><span id="result-symbol">₽</span></div>
+            <p id="result-caption">Включая чаевые · 4 участника</p>
+          </div>
+          <div class="receipt-body">
+            <div class="receipt-title"><span>ВАШ ОБЩИЙ СЧЁТ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-2-1-3 1-3-1-2 1V3ZM10 8h4M10 12h4"/></svg></div>
+            <dl class="breakdown"><div><dt>Сумма счёта</dt><dd id="base-total">4 800 ₽</dd></div><div><dt>Чаевые <span id="tip-percent">10%</span></dt><dd id="tip-total">480 ₽</dd></div><div class="total-line"><dt>Итого</dt><dd id="grand-total">5 280 ₽</dd></div></dl>
+            <div class="ticket-divider"></div>
+            <div class="participants-heading"><h3>Кто сколько платит</h3><span id="participant-count">4</span></div>
+            <ol class="participants" id="participants"></ol>
+            <p class="rounding-note" id="rounding-note" hidden></p>
+            <button class="copy-button" id="copy" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="2"/><path d="M12 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg><span id="copy-label">Скопировать расчёт</span></button>
+            <p class="copy-hint" id="copy-status" role="status">Отправьте друзьям в любой мессенджер</p>
+          </div>
+        </div>
+        <p class="below-receipt"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2 4 5v5c0 4 6 7 6 7s6-3 6-7V5l-6-3Z"/><path d="m7 9 2 2 4-4"/></svg>Ваши суммы остаются в этом браузере</p>
+      </section>
+    </div>
+    <footer><span>Меньше подсчётов. Больше хороших встреч.</span><a class="footer-return" href="https://porovnu-trips.konica.chatgpt.site">← К общему счёту поездки</a></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

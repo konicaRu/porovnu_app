@@ -1,0 +1,14 @@
+**/node_modules/
+**/.env*
+**/.wrangler/
+**/.sites-runtime/
+**/.vinext/
+**/.next/
+**/coverage/
+*.tsbuildinfo
+*.log
+*.pem
+.DS_Store
+/apps/trips/dist/
+
+# apps/bill/dist contains the static application's source files and is tracked.
