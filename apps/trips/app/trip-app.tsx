@@ -19,7 +19,7 @@ function Modal({title,children,onClose}:{title:string;children:ReactNode;onClose
 }
 async function responseData<T=Snapshot>(response:Response):Promise<T>{const data=await response.json() as T & {error?:string};if(!response.ok)throw Object.assign(new Error(data.error||'Не удалось выполнить запрос.'),{status:response.status});return data;}
 
-const DEFAULT_PARTICIPANTS=['Дима','Саня','Корчак','Родин','Чек'];
+const DEFAULT_PARTICIPANTS=['Дима','Саня','Корчаг','Родин','Чек'];
 
 function Welcome(){
   const [title,setTitle]=useState('');
