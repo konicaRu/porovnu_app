@@ -1,0 +1,25 @@
+{
+  "id": "/porovnu_app/personal/",
+  "name": "Поровну — моя компания",
+  "short_name": "Моя компания",
+  "lang": "ru",
+  "start_url": "/porovnu_app/personal/",
+  "scope": "/porovnu_app/personal/",
+  "display": "standalone",
+  "background_color": "#f2f5ee",
+  "theme_color": "#285c45",
+  "icons": [
+    {
+      "src": "/porovnu_app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/porovnu_app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
