@@ -1,4 +1,4 @@
-const CACHE="porovnu-pages-9fc44a46a664c6bf";
+const CACHE="porovnu-pages-a1d1789b2a05a668";
 const BASE="/porovnu_app/";
 const FILES=["/porovnu_app/","/porovnu_app/personal/","/porovnu_app/bill/","/porovnu_app/assets/index-CunhmEzU.js","/porovnu_app/assets/index-DXGNi2Xe.css","/porovnu_app/bill/app.js","/porovnu_app/bill/calc.mjs","/porovnu_app/bill/favicon.svg","/porovnu_app/bill/index.html","/porovnu_app/bill/style.css","/porovnu_app/icon-192.png","/porovnu_app/icon-512.png","/porovnu_app/icon.svg","/porovnu_app/index.html","/porovnu_app/manifest.webmanifest","/porovnu_app/personal/index.html","/porovnu_app/personal/manifest.webmanifest"];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
