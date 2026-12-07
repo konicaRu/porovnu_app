@@ -10,7 +10,7 @@ await build();
 const base='/porovnu_app/';
 await mkdir(join(output,'personal'),{recursive:true});
 const html=await readFile(join(output,'index.html'),'utf8');
-await writeFile(join(output,'personal/index.html'),html.replace('href="'+base+'manifest.webmanifest"','href="'+base+'personal/manifest.webmanifest"').replace('Поровну — расходы вашей компании','Поровну — моя компания'));
+await writeFile(join(output,'personal/index.html'),html.replace(/^[\t ]*<!-- public-share:start -->[\s\S]*?<!-- public-share:end -->\r?\n/m,'').replace('href="'+base+'manifest.webmanifest"','href="'+base+'personal/manifest.webmanifest"').replace('Поровну — расходы вашей компании','Поровну — моя компания'));
 await cp(resolve(root,'../bill/dist'),join(output,'bill'),{recursive:true});
 const billFile=join(output,'bill/index.html');
 await writeFile(billFile,(await readFile(billFile,'utf8')).replaceAll('https://porovnu-trips.konica.chatgpt.site',base));
@@ -25,7 +25,7 @@ async function files(dir,prefix=''){
   for(const entry of await readdir(dir,{withFileTypes:true})){
     const name=prefix+entry.name;
     if(entry.isDirectory())result.push(...await files(join(dir,entry.name),name+'/'));
-    else if(name!=='.nojekyll'&&name!=='sw.js')result.push(name);
+    else if(name!=='.nojekyll'&&name!=='sw.js'&&name!=='share-cover.jpg')result.push(name);
   }
   return result.sort();
 }
